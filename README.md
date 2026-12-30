@@ -10,16 +10,16 @@
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="assets/lafan/sprint.gif"><img src="assets/lafan/sprint.gif" width="480" alt="G1 俯身起跑后加速冲刺"></a><br><strong>俯身起跑</strong></td>
-    <td align="center" width="50%"><a href="assets/lafan/jump.gif"><img src="assets/lafan/jump.gif" width="480" alt="G1 助跑后腾空转身落地"></a><br><strong>跳跃转身</strong></td>
+    <td align="center" width="50%"><a href="assets/lafan/sprint.gif"><img src="assets/lafan/sprint.gif" width="420" alt="G1 俯身起跑后加速冲刺"></a><br><strong>俯身起跑</strong></td>
+    <td align="center" width="50%"><a href="assets/lafan/jump.gif"><img src="assets/lafan/jump.gif" width="420" alt="G1 助跑后腾空转身落地"></a><br><strong>跳跃转身</strong></td>
   </tr>
   <tr>
-    <td align="center"><a href="assets/lafan/dance.gif"><img src="assets/lafan/dance.gif" width="480" alt="G1 舞蹈中的翻转和低姿落地"></a><br><strong>舞蹈 · 翻转落地</strong></td>
-    <td align="center"><a href="assets/lafan/kick.gif"><img src="assets/lafan/kick.gif" width="480" alt="G1 起跳后向前踢腿"></a><br><strong>格斗 · 腾空踢腿</strong></td>
+    <td align="center"><a href="assets/lafan/dance.gif"><img src="assets/lafan/dance.gif" width="420" alt="G1 舞蹈中的翻转和低姿落地"></a><br><strong>舞蹈 · 翻转落地</strong></td>
+    <td align="center"><a href="assets/lafan/kick.gif"><img src="assets/lafan/kick.gif" width="420" alt="G1 起跳后向前踢腿"></a><br><strong>格斗 · 腾空踢腿</strong></td>
   </tr>
   <tr>
-    <td align="center"><a href="assets/lafan/dance2.gif"><img src="assets/lafan/dance2.gif" width="480" alt="G1 展臂跳步后下蹲"></a><br><strong>舞蹈 · 展臂跳步</strong></td>
-    <td align="center"><a href="assets/lafan/fight.gif"><img src="assets/lafan/fight.gif" width="480" alt="G1 格斗步法与转身出拳"></a><br><strong>格斗 · 移步出拳</strong></td>
+    <td align="center"><a href="assets/lafan/dance2.gif"><img src="assets/lafan/dance2.gif" width="420" alt="G1 展臂跳步后下蹲"></a><br><strong>舞蹈 · 展臂跳步</strong></td>
+    <td align="center"><a href="assets/lafan/fight.gif"><img src="assets/lafan/fight.gif" width="420" alt="G1 格斗步法与转身出拳"></a><br><strong>格斗 · 移步出拳</strong></td>
   </tr>
 </table>
 
