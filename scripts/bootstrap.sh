@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eo pipefail
-cd -- "$(dirname -- "$0")"
+cd -- "$(dirname -- "$0")/.."
 mkdir -p tmp .home logs bin fast/mm
 export HOME="$PWD/.home" TMPDIR="$PWD/tmp" PATH="$PWD/bin:/usr/bin:/bin"
 rev=63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb
