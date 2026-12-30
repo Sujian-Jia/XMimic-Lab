@@ -1,6 +1,6 @@
 <div align="center">
 
-# XMimic · G1 Motion Tracking
+# XMimic-Lab · G1 Motion Tracking
 
 **在一张 10 GB 的 RTX 3080 上训练人形机器人，如何选出最好的策略？**
 
@@ -66,8 +66,8 @@
 实验机为 Ubuntu 22.04、RTX 3080 10 GB、NVIDIA 驱动 580.196.07。需要 Linux x86_64、可用的 NVIDIA 驱动、Bash、curl、Git、tar、gzip、unzip 和常用 GNU 工具。建议预留至少 20 GB 空间。先阅读[数据条款](#来源与许可)，安装脚本将从 GitHub、PyPI、conda-forge 和 Hugging Face 下载依赖与数据。
 
 ```bash
-git clone https://github.com/Sujian-Jia/xmimic-rtx3080-repro.git
-cd xmimic-rtx3080-repro
+git clone https://github.com/Sujian-Jia/XMimic-Lab.git
+cd XMimic-Lab
 env -i PATH=/usr/bin:/bin /bin/bash --noprofile --norc bootstrap.sh
 ./lab smoke 1024
 ```
