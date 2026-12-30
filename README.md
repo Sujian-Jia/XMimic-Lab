@@ -1,31 +1,18 @@
-<div align="center">
+# XMimic-Lab
 
-# XMimic-Lab · G1 Motion Tracking
+在单张 RTX 3080 10 GB 上复现 [XMimic](https://github.com/nico-bohlinger/xmimic) 的人形机器人运动跟踪实验，并比较不同训练轮数的策略。
 
-**在一张 10 GB 的 RTX 3080 上训练人形机器人，如何选出最好的策略？**
+本仓库基于上游提交 [`63858b8`](https://github.com/nico-bohlinger/xmimic/tree/63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb)，主要补充单卡配置、环境隔离、资源监控、检查点评测和演示渲染脚本。训练算法与官方评测器来自 Nico Bohlinger 和 Jan Peters 的论文 [XMimic and XSoma: Learning Humanoid Motion Tracking and Locomotion in Under a Minute](https://nico-bohlinger.github.io/papers/2026_xmimic_xsoma.pdf)。
 
-[![Upstream](https://img.shields.io/badge/XMimic-63858b8-172843?style=flat-square)](https://github.com/nico-bohlinger/xmimic/tree/63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb)
-![GPU](https://img.shields.io/badge/RTX_3080-10_GB-477534?style=flat-square)
-![JAX](https://img.shields.io/badge/JAX-0.7.2-5b52a3?style=flat-square)
-![MuJoCo](https://img.shields.io/badge/MuJoCo_Warp-3.17.0-00796b?style=flat-square)
+![G1 运动跟踪演示](assets/tracking.gif)
 
-[实验结果](#实验结果) · [复现步骤](#复现步骤) · [生成动图](#生成动图) · [逐轮数据](metrics.csv) · [来源与许可](#来源与许可)
-
-<img src="tracking.gif" width="960" alt="左侧是自编屈膝抬臂参考动作，右侧是第 600 轮策略驱动 G1 在 MuJoCo 中闭环跟踪的响应">
-
-<sub>左侧为程序生成的参考动作，右侧为第 600 轮策略的 MuJoCo 闭环响应。两侧共用时间轴与相机。该演示独立于下方 LAFAN1 评测。</sub>
-
-</div>
+左侧是程序生成的参考动作，右侧是第 600 轮策略在 MuJoCo 中的闭环响应。这段演示使用自编动作，不是下文的 LAFAN1 评测。
 
 ## 实验结果
 
-我在 [XMimic](https://github.com/nico-bohlinger/xmimic) 的单卡预设上缩小了并行环境数、回放缓存和训练批量，分别从头训练 250 轮和 600 轮。为了判断多训练 350 轮带来了什么变化，我对 12 个检查点逐一做了闭环评测，并把得分最高的权重单独加载复测。
+将上游单卡预设的并行环境数、回放缓存和训练批量缩小后，从头训练 250 轮和 600 轮，并对 12 个检查点做闭环评测。
 
-| 训练规模 | 进程显存峰值 | 600 轮进程耗时 | 评测规模 |
-|:---:|:---:|:---:|:---:|
-| 1,024 个环境 | 4,598 MiB | 59.38 秒，命中编译缓存 | 12 个检查点 × 40 段 × 4 副本 |
-
-**按平均归一化回报选第 600 轮，按失败段数选第 500 轮。** 在同一批四副本评测里，第 600 轮比第 250 轮的平均回报提高了 0.117387，每个副本平均少失败 10 段。第 500 轮虽然回报略低，但失败段数最少。
+实验环境为 1,024 个并行环境。600 轮训练的进程显存峰值为 4,598 MiB，耗时为 59.38 秒（已命中编译缓存，不含首次编译）。评测使用 4 个副本，每个副本 40 段动作。
 
 | 检查点 | 平均归一化回报 ↑ | 按帧加权回报 ↑ | 平均失败段数 ↓ |
 |---:|---:|---:|---:|
@@ -34,14 +21,13 @@
 | 550 | 0.801964 | 0.819826 | 4.00 |
 | 600 | **0.819479** | **0.836313** | 3.25 |
 
-![四副本整批评测下各检查点的平均归一化回报与失败段数](returns.svg)
+按平均归一化回报选择第 600 轮，按失败段数选择第 500 轮。第 600 轮相比第 250 轮，平均回报提高 0.117387，每个副本平均少失败 10 段。
 
-### 到底有没有达到 0.82？
+单独复测第 600 轮时达到 0.821722；上游四副本整批评测为 0.819479，尚未达到 0.82。达标判断应使用每段等权的 `norm_return`，不能使用按帧加权回报。
 
-**单独复测达到了。按上游四副本整批评测，还差 0.000521。** 上游用每段等权的 `norm_return` 判断是否过线。先对每段累计奖励按理论最大值归一化，再对片段和副本求平均。按帧加权会让长片段占更大比重，因此不能拿 0.836313 直接判定达标。
+![各检查点的平均归一化回报与失败段数](results/returns.svg)
 
-<details>
-<summary><strong>展开对照实验</strong> · 相同权重在不同仿真批量下的结果</summary>
+不同评测分组的结果如下：
 
 | 评测方式 | 250 轮 | 600 轮 |
 |---|---:|---:|
@@ -50,37 +36,39 @@
 | 1 副本，12 个检查点同批 | 0.712966 | 0.821384 |
 | 1 副本，各自独立复载 | 0.691812 | 0.821722 |
 
-最后一行比较两次训练的末轮，失败从 14 段减少到 3 段，剩下的都是跌倒起身动作。两次训练第 250 轮的 20 个策略参数数组和 6 个归一化数组逐项一致。前三行使用同一次 600 轮训练的权重。不同分组结果有波动，具体成因尚未隔离。
+最后一行比较两次训练的末轮，失败段数从 14 段减少到 3 段。两次训练第 250 轮的策略参数和归一化数组逐项一致；评测分组造成的波动尚未定位原因。完整数据见 [metrics.csv](results/metrics.csv)。
 
-上游每批最多评测 24 个检查点，本实验的 12 个可以一次评完。四副本的失败段数是四次计数的平均值，因此会出现小数。[metrics.csv](metrics.csv) 中的 r1 和 r4 均为 12 个检查点同批的结果。
+实验固定种子 0，结果只覆盖仿真中的这 40 段动作，不代表跨种子、未见动作或实机表现。
 
-</details>
+## 复现
 
-> [!NOTE]
-> 实验固定种子 0，使用同一动作库训练和选权重。四个副本共用策略。结果仅覆盖仿真中的这 40 段动作，尚未验证跨种子稳定性、未见动作或实机表现。
+### 环境要求
 
-## 复现步骤
+- Linux x86_64
+- NVIDIA GPU 和可用驱动
+- Bash、curl、Git、tar、gzip、unzip 及常用 GNU 工具
+- 至少 20 GB 可用空间
 
-### 1. 准备环境
-
-实验机为 Ubuntu 22.04、RTX 3080 10 GB、NVIDIA 驱动 580.196.07。需要 Linux x86_64、可用的 NVIDIA 驱动、Bash、curl、Git、tar、gzip、unzip 和常用 GNU 工具。建议预留至少 20 GB 空间。先阅读[数据条款](#来源与许可)，安装脚本将从 GitHub、PyPI、conda-forge 和 Hugging Face 下载依赖与数据。
+实验机配置为 Ubuntu 22.04、RTX 3080 10 GB、NVIDIA 驱动 580.196.07。安装过程会从 GitHub、PyPI、conda-forge 和 Hugging Face 下载依赖与数据，请先阅读[数据与许可](#数据与许可)。
 
 ```bash
 git clone https://github.com/Sujian-Jia/XMimic-Lab.git
 cd XMimic-Lab
-env -i PATH=/usr/bin:/bin /bin/bash --noprofile --norc bootstrap.sh
+env -i PATH=/usr/bin:/bin /bin/bash --noprofile --norc scripts/bootstrap.sh
 ./lab smoke 1024
 ```
 
-| 阶段 | 工具 | 校验 |
+脚本将环境、缓存和下载内容放在仓库内的独立目录，并关闭 JAX 显存预分配。检测到其他 GPU 计算进程时，训练和评测会退出。
+
+| 阶段 | 环境 | 校验内容 |
 |---|---|---|
-| 数据准备 | [fetch.sh](fetch.sh) 与上游打包程序 | 40 个 CSV、35 个网格的 SHA-256，441,140 帧、29 个关节 |
-| 训练 | [Python 3.12](train-pins.txt)、JAX 0.7.2、NablaEngine 1.0.5、nvcc 12.8 | GPU 矩阵计算、原生 FFI 算子、单轮训练 |
-| 评测 | [Python 3.11](eval-pins.txt)、JAX 0.7.2、MuJoCo Warp 3.17.0 | 权重摘要、内部轮号、评测段数和返回值 |
+| 数据准备 | `scripts/fetch.sh` 与上游工具 | 40 个 CSV、35 个网格的 SHA-256，共 441,140 帧、29 个关节 |
+| 训练 | Python 3.12、JAX 0.7.2、NablaEngine 1.0.5、nvcc 12.8 | GPU 计算、原生 FFI 算子、单轮训练 |
+| 评测 | Python 3.11、JAX 0.7.2、MuJoCo Warp 3.17.0 | 权重摘要、内部轮号、评测段数和返回值 |
 
-启动器将环境和缓存放在本项目内，关闭 JAX 显存预分配。检测到已有 GPU 计算进程时会退出。初次单轮检查的 AOT 编译耗时 153.4 秒。表中的 59.38 秒包含缓存加载与保存，未计首次编译。显存每约 0.5 秒采样一次，训练时整卡峰值为 6,909 MiB。公开脚本已去掉实验机专用路径，尚未在第二台机器全新安装验证。
+训练依赖版本见 [train-pins.txt](configs/train-pins.txt)，评测依赖版本见 [eval-pins.txt](configs/eval-pins.txt)。首次单轮检查的 AOT 编译耗时 153.4 秒；上述 59.38 秒包含缓存加载与保存，不含首次编译。脚本已移除实验机专用路径，但尚未在第二台机器上完成全新安装验证。
 
-### 2. 从头训练并评测全部检查点
+### 训练与评测
 
 ```bash
 ./lab train600 1024
@@ -89,48 +77,75 @@ run=$(cat runs/last-600)
 ./lab eval "$run" 600
 ```
 
-训练采用 `lafan1`，回放缓存 128 步，世界模型和策略批量各 512。第 200 轮后预测长度由 32 步增至 64 步，每 50 轮保存一次策略。评测从每段首帧开始，关闭动作延迟。每次执行都创建新目录。
+训练使用 `lafan1`、种子 0、128 步回放缓存，世界模型和策略批量均为 512。第 200 轮后，预测长度从 32 步增加到 64 步；每 50 轮保存一次检查点。评测从每段首帧开始，关闭动作延迟。每次运行都会创建新目录。
 
-| 文件 | 用途 |
+`sweep` 会评测第 50 至 600 轮的检查点，后两个参数分别为每段副本数和每批检查点数。`eval` 用于单独复测指定检查点。
+
+运行目录中主要文件：
+
+| 文件 | 内容 |
 |---|---|
-| `weights.sha256` | 检查训练目录内的权重是否改变 |
-| `gpu.csv`、`measure.json` | 查看整卡与进程显存、耗时和退出码 |
-| `eval_jax_r4.csv` | 查看各检查点回报与失败段名 |
-| `ranking.txt`、`best.npz` | 查看回报排名与指向最高分权重的本地链接 |
+| `weights.sha256` | 检查点权重校验值 |
+| `gpu.csv`、`measure.json` | 显存采样、耗时和退出码 |
+| `eval_jax_r4.csv` | 各检查点回报与失败段名 |
+| `ranking.txt`、`best.npz` | 回报排名和最高分权重的本地链接 |
 
-<details>
-<summary>复现 250 轮基线和分组对照</summary>
+复现 250 轮基线：
 
 ```bash
 ./lab train 1024
 baseline=$(cat runs/last-train)
 ./lab check "$baseline"
 ./lab eval "$baseline"
-
-run=$(cat runs/last-600)
-./lab sweep "$run" 1 12
-./lab sweep "$run" 4 6
 ```
 
-`sweep` 最后两个参数分别是每段副本数和每批检查点数。`check` 核对基线损失与预测长度切换，并比较第 50、250 轮的同名策略参数。导出文件包含平均策略与归一化器，不能用于完整恢复优化器和世界模型。
+`check` 会核对损失、预测长度切换，以及第 50、250 轮的同名策略参数。导出的文件只包含策略与归一化器，不能完整恢复优化器和世界模型。
 
-</details>
+## 生成演示
 
-## 生成动图
-
-完成 600 轮训练后，在支持 EGL 的机器上执行以下命令。需要系统提供 DejaVu Sans 字体。
+完成 600 轮训练后，在支持 EGL 且安装 DejaVu Sans 字体的机器上运行：
 
 ```bash
 ./demo.sh
-# 输出 tmp/tracking.gif
 ```
 
-[reference.py](reference.py) 生成屈膝、转体和抬臂目标，用脚踝位置修正根节点高度。[demo.sh](demo.sh) 在临时副本中为上游 CPU 示例补上与评测器一致的网络配置和速度先验。策略每秒读取 50 次仿真状态并输出动作，MuJoCo 积分得到下一步姿态。[render.py](render.py) 并排渲染 6 秒轨迹的后 3 秒，循环播放。演示只使用自编参考动作，未使用 LAFAN1 片段作展示素材。
+输出保存在 `tmp/tracking.gif`。
 
-## 来源与许可
+[`scripts/reference.py`](scripts/reference.py) 生成屈膝、转体和抬臂参考动作，并用脚踝位置修正根节点高度。[`demo.sh`](demo.sh) 在临时副本中为上游 CPU 示例补齐网络配置和速度先验，不修改上游源码。[`scripts/render.py`](scripts/render.py) 将 6 秒轨迹的后 3 秒并排渲染为循环 GIF。
 
-本仓库的工作包括单卡配置、环境隔离、资源采样、检查点排序、评测对照和演示制作。使用 Codex 辅助编写脚本、排错和运行实验。训练算法和官方评测器来自 Nico Bohlinger 与 Jan Peters 的 [XMimic and XSoma](https://github.com/nico-bohlinger/xmimic#citation)，固定提交 [63858b8](https://github.com/nico-bohlinger/xmimic/tree/63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb)。
+## 目录说明
+
+```text
+.
+├── lab                  # 训练与评测入口
+├── demo.sh              # 演示入口
+├── scripts/             # 安装、训练、评测与渲染脚本
+├── configs/             # 依赖版本和下载校验文件
+├── results/             # 评测数据与图表
+├── assets/              # README 演示图片
+└── README.md
+```
+
+常用命令：
+
+```bash
+./lab deps              # 安装 Python 依赖
+./lab fetch             # 下载动作和网格数据
+./lab pack              # 打包 LAFAN1 数据
+./lab build             # 编译原生算子
+./lab probe             # 检查 GPU 与 FFI 环境
+./lab smoke 1024        # 单轮训练检查
+./lab train 1024        # 训练 250 轮
+./lab train600 1024     # 训练 600 轮
+./lab check RUN_DIR     # 检查训练结果
+./lab eval RUN_DIR ITER # 单独评测检查点
+./lab sweep RUN_DIR REPS GROUP_SIZE
+```
+
+## 数据与许可
+
+本仓库不分发上游源代码、模型权重、动作文件、网格或原始日志。安装脚本会下载固定提交的上游代码，动作和网格数据需要单独获取。
 
 上游代码采用 [MIT 许可](https://github.com/nico-bohlinger/xmimic/blob/63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb/LICENSE)，第三方材料适用[各自条款](https://github.com/nico-bohlinger/xmimic/blob/63858b80f0a8e9a988a6a5afd7a9fd75ddf196bb/THIRD_PARTY_NOTICES.md)。
 
-动作来源为 Ubisoft La Forge 的 LAFAN1，见 Harvey 等人的《Robust Motion In-betweening》及 [G1 重定向数据源](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset)。动作数据适用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)，上游声明 LAFAN1 训练权重仅限非商业使用。Unitree G1 描述采用 BSD-3-Clause。本仓库不分发上游源代码、模型权重、动作文件、网格、上游演示 GIF 或原始日志。
+动作数据来自 Ubisoft La Forge 的 LAFAN1，见 Harvey 等人的《Robust Motion In-betweening》及 [G1 重定向数据源](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset)。动作数据适用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)，上游声明 LAFAN1 训练权重仅限非商业使用。Unitree G1 描述采用 BSD-3-Clause。

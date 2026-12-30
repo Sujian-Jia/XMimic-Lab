@@ -3,4 +3,4 @@ set -eu
 R=$(cd -- "$(dirname -- "$0")" && pwd -P)
 if [[ "${2-}" != /* && ( "${1-}" == check || "${1-}" == eval || "${1-}" == sweep ) ]]; then set -- "$1" "$PWD/${2:?run directory required}" "${@:3}"; fi
 cd "$R"
-exec /usr/bin/env -i R="$R" HOME="$R/.home" TMPDIR="$R/tmp" LANG=C.UTF-8 PATH="$R/bin:$R/eval/bin:/usr/bin:/bin" XM_FAST="$R/fast" UV_CACHE_DIR="$R/.home/.cache/uv" UV_HTTP_TIMEOUT=180 MAMBA_ROOT_PREFIX="$R/fast/mmroot" CUDA_VISIBLE_DEVICES=0 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONUNBUFFERED=1 /bin/bash --noprofile --norc "$R/do.sh" "$@"
+exec /usr/bin/env -i R="$R" HOME="$R/.home" TMPDIR="$R/tmp" LANG=C.UTF-8 PATH="$R/bin:$R/eval/bin:/usr/bin:/bin" XM_FAST="$R/fast" UV_CACHE_DIR="$R/.home/.cache/uv" UV_HTTP_TIMEOUT=180 MAMBA_ROOT_PREFIX="$R/fast/mmroot" CUDA_VISIBLE_DEVICES=0 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONUNBUFFERED=1 /bin/bash --noprofile --norc "$R/scripts/do.sh" "$@"

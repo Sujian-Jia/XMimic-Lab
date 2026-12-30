@@ -11,7 +11,7 @@ fi
 run=$(cat runs/last-600)
 (cd "$run" && sha256sum -c weights.sha256)
 mkdir -p tmp/synthetic
-python reference.py
+python scripts/reference.py
 # The pinned CPU example omits the network options and the velocity prior.
 # Match xmimic/evaluate.py in a temporary copy, leaving the source alone.
 sed '/a = meta_ck\["args"\]/a\    nets.configure(a)
@@ -19,5 +19,5 @@ sed '/a = meta_ck\["args"\]/a\    nets.configure(a)
 python tmp/demo_cpu.py "$run/ckpt_000600.npz" --clip reach --start 0 \
     --seconds 6 --motion_dir tmp/synthetic --out tmp/reach.npz
 python -c 'import numpy as np; assert np.load("tmp/reach.npz")["alive"].all(), "Tracking terminated early"'
-python render.py
+python scripts/render.py
 echo "Saved tmp/tracking.gif"

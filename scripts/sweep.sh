@@ -10,6 +10,6 @@ for i in {50..600..50}; do
     test -f "$p"
     ln -s "$p" "$d/"
 done
-python "$R/monitor.py" "$d" "$R/eval/bin/python" -m xmimic.evaluate "$d" --reps "$2" --group "$3" 2>&1 | tee "$d/eval.log"
-python "$R/rank.py" "$d" "$2" | tee "$d/ranking.txt"
+python "$R/scripts/monitor.py" "$d" "$R/eval/bin/python" -m xmimic.evaluate "$d" --reps "$2" --group "$3" 2>&1 | tee "$d/eval.log"
+python "$R/scripts/rank.py" "$d" "$2" | tee "$d/ranking.txt"
 echo "$d" > "$run/latest-r$2"
