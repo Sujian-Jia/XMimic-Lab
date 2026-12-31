@@ -29,4 +29,6 @@ physx_fk_max_rotation_entry,560,9.83476639e-07,matrix entry
 physx-cpu_250_min_gap,40,42.5499077,m
 physx-cpu_500_min_gap,40,47.6522141,m
 physx-cpu_600_min_gap,40,45.286232,m
+physx-gpu_250_min_gap,40,40.670208,m
+physx-gpu_500_min_gap,40,46.9859657,m
 physx-gpu_600_min_gap,40,44.5025787,m
