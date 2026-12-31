@@ -65,6 +65,8 @@ baseline=$(cat runs/last-train)
 
 完成训练后可以[生成首页的六段仿真](motions.md)。
 
+完整的跨仿真器复测需要额外环境。请先完成上述 600 轮训练，再按[复测步骤](validation-setup.md)建立独立目录。
+
 ## 目录说明
 
 ```text
@@ -78,7 +80,7 @@ baseline=$(cat runs/last-train)
 └── README.md
 ```
 
-常用命令：
+### 常用命令
 
 ```bash
 ./lab deps              # 安装 Python 依赖

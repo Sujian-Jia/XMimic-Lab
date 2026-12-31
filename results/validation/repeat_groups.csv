@@ -1,0 +1,4 @@
+outcome,clips,rollouts_per_clip,failed_episodes,sum_clip_variances,fraction_variance
+completed_all,35,48,0,0.000604,0.005991
+mixed,3,48,60,0.100140,0.993994
+failed_all,2,48,96,0.000001,0.000015

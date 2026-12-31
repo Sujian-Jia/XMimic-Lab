@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="426" viewBox="0 0 1080 426" role="img" aria-labelledby="title desc">
+<title id="title">Command delay and contact friction</title><desc id="desc">Native MuJoCo. Each condition runs the same 40 full clips. The lines connect the sampled delay settings. The bars count clips without early termination.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1080.0" height="426.0" rx="14" fill="#f8fafb"/>
+<text x="34.0" y="46.0" font-size="24" font-weight="700" fill="#182c3d" text-anchor="start">Command delay</text>
+<text x="656.0" y="46.0" font-size="24" font-weight="700" fill="#182c3d" text-anchor="start">Contact friction</text>
+<path d="M619.0,28.0 L619.0,393.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<path d="M38.0,80.0 L59.0,80.0" stroke="#007b70" stroke-width="4" stroke-linecap="round"/>
+<text x="70.0" y="86.0" font-size="17" font-weight="700" fill="#007b70" text-anchor="start">Completion rate</text>
+<path d="M268.0,80.0 L289.0,80.0" stroke="#bd4e27" stroke-width="4" stroke-linecap="round"/>
+<text x="300.0" y="86.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="start">Mean return</text>
+<text x="656.0" y="86.0" font-size="17" font-weight="400" fill="#516475" text-anchor="start">Completed clips</text>
+<text x="1044.0" y="86.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">n = 40</text>
+<path d="M78.0,332.0 L568.8,332.0" stroke="#dbe3e9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="63.0" y="337.0" font-size="15" font-weight="400" fill="#516475" text-anchor="end">0.00</text>
+<path d="M78.0,279.5 L568.8,279.5" stroke="#dbe3e9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="63.0" y="284.5" font-size="15" font-weight="400" fill="#516475" text-anchor="end">0.25</text>
+<path d="M78.0,227.0 L568.8,227.0" stroke="#dbe3e9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="63.0" y="232.0" font-size="15" font-weight="400" fill="#516475" text-anchor="end">0.50</text>
+<path d="M78.0,174.5 L568.8,174.5" stroke="#dbe3e9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="63.0" y="179.5" font-size="15" font-weight="400" fill="#516475" text-anchor="end">0.75</text>
+<path d="M78.0,122.0 L568.8,122.0" stroke="#dbe3e9" stroke-width="1.5" stroke-linecap="round"/>
+<text x="63.0" y="127.0" font-size="15" font-weight="400" fill="#516475" text-anchor="end">1.00</text>
+<text x="78.0" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">0</text>
+<text x="159.8" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">10</text>
+<text x="241.6" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">20</text>
+<text x="323.4" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">30</text>
+<text x="405.2" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">40</text>
+<text x="487.0" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">50</text>
+<text x="568.8" y="359.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">60</text>
+<text x="325.0" y="398.0" font-size="17" font-weight="400" fill="#516475" text-anchor="middle">Delay (ms)</text>
+<path d="M78.0,137.8 L118.9,137.8" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M118.9,137.8 L159.8,137.8" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M159.8,137.8 L200.7,143.0" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M200.7,143.0 L241.6,153.5" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M241.6,153.5 L282.5,185.0" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M282.5,185.0 L323.4,248.0" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M323.4,248.0 L364.3,326.8" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M364.3,326.8 L405.2,332.0" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M405.2,332.0 L568.8,332.0" stroke="#007b70" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="78.0" cy="137.8" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="118.9" cy="137.8" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="159.8" cy="137.8" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="200.7" cy="143.0" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="241.6" cy="153.5" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="282.5" cy="185.0" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="323.4" cy="248.0" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="364.3" cy="326.8" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="405.2" cy="332.0" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="568.8" cy="332.0" r="5.3" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<path d="M78.0,159.2 L118.9,159.7" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M118.9,159.7 L159.8,161.5" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M159.8,161.5 L200.7,165.1" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M200.7,165.1 L241.6,175.3" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M241.6,175.3 L282.5,190.0" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M282.5,190.0 L323.4,232.9" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M323.4,232.9 L364.3,290.2" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M364.3,290.2 L405.2,331.4" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M405.2,331.4 L568.8,332.0" stroke="#bd4e27" stroke-width="3.2" stroke-linecap="round"/>
+<circle cx="78.0" cy="159.2" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="118.9" cy="159.7" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="159.8" cy="161.5" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="200.7" cy="165.1" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="241.6" cy="175.3" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="282.5" cy="190.0" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="323.4" cy="232.9" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="364.3" cy="290.2" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="405.2" cy="331.4" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="568.8" cy="332.0" r="5.3" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="254.6" y="150.5" font-size="16" font-weight="700" fill="#007b70" text-anchor="start">34/40</text>
+<text x="254.4" y="262.0" font-size="16" font-weight="700" fill="#007b70" text-anchor="start">16/40</text>
+<text x="405.2" y="310.0" font-size="16" font-weight="700" fill="#007b70" text-anchor="start">0/40</text>
+<text x="656.0" y="138.0" font-size="18" font-weight="400" fill="#182c3d" text-anchor="start">1.2</text>
+<rect x="706.0" y="122.0" width="280.0" height="20.0" rx="4" fill="#e6ecf1"/>
+<rect x="706.0" y="122.0" width="259.0" height="20.0" rx="4" fill="#315889"/>
+<text x="1040.0" y="138.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="end">37</text>
+<text x="656.0" y="188.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="start">1.0</text>
+<rect x="706.0" y="172.0" width="280.0" height="20.0" rx="4" fill="#e6ecf1"/>
+<rect x="706.0" y="172.0" width="259.0" height="20.0" rx="4" fill="#007b70"/>
+<text x="1040.0" y="188.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="end">37</text>
+<text x="656.0" y="238.0" font-size="18" font-weight="400" fill="#182c3d" text-anchor="start">0.8</text>
+<rect x="706.0" y="222.0" width="280.0" height="20.0" rx="4" fill="#e6ecf1"/>
+<rect x="706.0" y="222.0" width="259.0" height="20.0" rx="4" fill="#315889"/>
+<text x="1040.0" y="238.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="end">37</text>
+<text x="656.0" y="288.0" font-size="18" font-weight="400" fill="#182c3d" text-anchor="start">0.5</text>
+<rect x="706.0" y="272.0" width="280.0" height="20.0" rx="4" fill="#e6ecf1"/>
+<rect x="706.0" y="272.0" width="245.0" height="20.0" rx="4" fill="#315889"/>
+<text x="1040.0" y="288.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="end">35</text>
+<text x="656.0" y="338.0" font-size="18" font-weight="400" fill="#182c3d" text-anchor="start">0.3</text>
+<rect x="706.0" y="322.0" width="280.0" height="20.0" rx="4" fill="#e6ecf1"/>
+<rect x="706.0" y="322.0" width="84.0" height="20.0" rx="4" fill="#315889"/>
+<text x="1040.0" y="338.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="end">12</text>
+<text x="656.0" y="398.0" font-size="17" font-weight="400" fill="#516475" text-anchor="start">Same coefficient on floor and robot</text>
+</g></svg>

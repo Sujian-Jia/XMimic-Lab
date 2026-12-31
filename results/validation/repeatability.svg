@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420" role="img" aria-labelledby="title desc">
+<title id="title">How much does one frozen policy vary?</title><desc id="desc">The first five dots are separate full checkpoint sweeps. The last twelve are identical copies within a single batch. The orange reference line marks 0.82.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1080.0" height="420.0" rx="14" fill="#f8fafb"/>
+<text x="31.0" y="43.0" font-size="25" font-weight="700" fill="#182c3d" text-anchor="start">Iteration 600</text>
+<text x="236.0" y="42.0" font-size="18" font-weight="400" fill="#516475" text-anchor="start">Mean normalized return</text>
+<path d="M846.0,36.0 L885.0,36.0" stroke="#bd4e27" stroke-width="2" stroke-linecap="round"/>
+<text x="898.0" y="42.0" font-size="18" font-weight="700" fill="#bd4e27" text-anchor="start">Target 0.82</text>
+<path d="M33.0,65.0 L1048.0,65.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="104.0" y="99.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="start">Five full sweeps</text>
+<text x="445.0" y="99.0" font-size="18" font-weight="700" fill="#182c3d" text-anchor="start">Twelve slots with identical weights</text>
+<path d="M413.0,86.0 L413.0,368.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="86.0" y="327.0" font-size="16" font-weight="400" fill="#516475" text-anchor="end">0.810</text>
+<path d="M104.0,322.0 L385.0,322.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M445.0,322.0 L1042.0,322.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="86.0" y="288.0" font-size="16" font-weight="400" fill="#516475" text-anchor="end">0.815</text>
+<path d="M104.0,283.0 L385.0,283.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M445.0,283.0 L1042.0,283.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="86.0" y="249.0" font-size="16" font-weight="400" fill="#bd4e27" text-anchor="end">0.820</text>
+<path d="M104.0,244.0 L385.0,244.0" stroke="#bd4e27" stroke-width="2" stroke-linecap="round"/>
+<path d="M445.0,244.0 L1042.0,244.0" stroke="#bd4e27" stroke-width="2" stroke-linecap="round"/>
+<text x="86.0" y="210.0" font-size="16" font-weight="400" fill="#516475" text-anchor="end">0.825</text>
+<path d="M104.0,205.0 L385.0,205.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M445.0,205.0 L1042.0,205.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="86.0" y="171.0" font-size="16" font-weight="400" fill="#516475" text-anchor="end">0.830</text>
+<path d="M104.0,166.0 L385.0,166.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M445.0,166.0 L1042.0,166.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<text x="86.0" y="132.0" font-size="16" font-weight="400" fill="#516475" text-anchor="end">0.835</text>
+<path d="M104.0,127.0 L385.0,127.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M445.0,127.0 L1042.0,127.0" stroke="#dbe3e9" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M131.0,244.0 L131.0,247.3" stroke="#007b70" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="131.0" cy="247.3" r="6.8" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="131.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">1</text>
+<path d="M188.0,244.0 L188.0,244.6" stroke="#007b70" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="188.0" cy="244.6" r="6.8" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="188.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">2</text>
+<path d="M245.0,244.0 L245.0,190.7" stroke="#007b70" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="245.0" cy="190.7" r="6.8" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="245.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">3</text>
+<path d="M302.0,244.0 L302.0,218.1" stroke="#007b70" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="302.0" cy="218.1" r="6.8" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="302.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">4</text>
+<path d="M359.0,244.0 L359.0,222.8" stroke="#007b70" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="359.0" cy="222.8" r="6.8" fill="#007b70" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="359.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">5</text>
+<path d="M469.0,244.0 L469.0,249.1" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="469.0" cy="249.1" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="469.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">1</text>
+<path d="M519.0,244.0 L519.0,275.9" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="519.0" cy="275.9" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="519.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">2</text>
+<path d="M569.0,244.0 L569.0,248.5" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="569.0" cy="248.5" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="569.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">3</text>
+<path d="M619.0,244.0 L619.0,274.7" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="619.0" cy="274.7" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="619.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">4</text>
+<path d="M669.0,244.0 L669.0,244.5" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="669.0" cy="244.5" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="669.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">5</text>
+<path d="M719.0,244.0 L719.0,220.2" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="719.0" cy="220.2" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="719.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">6</text>
+<path d="M769.0,244.0 L769.0,249.6" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="769.0" cy="249.6" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="769.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">7</text>
+<path d="M819.0,244.0 L819.0,299.1" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="819.0" cy="299.1" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="819.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">8</text>
+<path d="M869.0,244.0 L869.0,244.3" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="869.0" cy="244.3" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="869.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">9</text>
+<path d="M919.0,244.0 L919.0,279.3" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="919.0" cy="279.3" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="919.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">10</text>
+<path d="M969.0,244.0 L969.0,172.4" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="969.0" cy="172.4" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="969.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">11</text>
+<path d="M1019.0,244.0 L1019.0,222.4" stroke="#315889" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="1019.0" cy="222.4" r="6.8" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="1019.0" y="351.0" font-size="16" font-weight="400" fill="#516475" text-anchor="middle">12</text>
+<text x="104.0" y="394.0" font-size="17" font-weight="400" fill="#516475" text-anchor="start">Each dot averages 40 clips with four replicas per clip. All dots use the same policy.</text>
+</g></svg>

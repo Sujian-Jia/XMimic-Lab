@@ -1,0 +1,59 @@
+#!/bin/bash
+# Keep the entire run, including caches and Python distributions, under this checkout.
+set -eo pipefail
+here=$(cd -- "$(dirname -- "$0")" && pwd -P)
+if [[ ${1:-} != --clean ]]; then
+  root=$(cd "$here/.." && pwd -P)
+  if [[ $(basename "$root") == scripts ]]; then root=$(cd "$root/.." && pwd -P); fi
+  if [[ ${1:-} == new && -n ${2:-} ]]; then
+    set -- new "$(realpath -e "$2")"
+  elif [[ -n ${1:-} && ${1:-} != new ]]; then
+    set -- "$(realpath -e "$1")" "${@:2}"
+  fi
+  cd "$root"
+  exec /usr/bin/env -i R="$root" V="$here" HOME="$root/.home" TMPDIR="$root/tmp" LANG=C.UTF-8 \
+    PATH="$root/bin:$root/eval/bin:/usr/bin:/bin" XM_FAST="$root/fast" \
+    UV_CACHE_DIR="$root/.home/.cache/uv" UV_HTTP_TIMEOUT=180 CUDA_VISIBLE_DEVICES=0 \
+    XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONUNBUFFERED=1 MUJOCO_GL=egl \
+    WANDB_MODE=disabled HF_HUB_OFFLINE=1 PYTHONNOUSERSITE=1 \
+    LD_LIBRARY_PATH="$root/lib" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    PYTHONPATH="$root/xmimic:$here" /bin/bash --noprofile --norc "$here/run" --clean "$@"
+fi
+shift
+umask 077
+ulimit -c 0
+cd "$R/xmimic"
+if [[ ${1:-} == new ]]; then
+  sha256sum --quiet -c tools/data_sha256.txt
+  src=$(realpath -e "${2:-$(cat "$R/runs/last-600")}")
+  [[ $src == "$R/runs/"* && -f "$src/ckpt_000600.npz" ]]
+  (cd "$src" && sha256sum --quiet -c weights.sha256)
+  D=$(mktemp -d "$R/runs/validation-XXXXXXXX")
+  echo "$src" > "$D/source"
+  echo "$D"
+  exit
+fi
+D=$(realpath -e "${1:?pass the validation run directory or new}")
+[[ $D == "$R/runs/validation-"* && $(dirname "$D") == "$R/runs" ]]
+export D
+SRC=$(realpath -e "$(cat "$D/source")")
+[[ $SRC == "$R/runs/"* ]]
+export SRC
+shift
+export JAX_PLATFORMS=cpu
+# JAX's CPU reductions can change when the available core count changes.
+# Restrict only these subprocesses and stay within the caller's affinity mask.
+cpu_prefix=()
+case "${1:-}" in
+  cpu|native|robust|demo)
+    cpus=$(python -c 'import os; print(",".join(map(str,sorted(os.sched_getaffinity(0))[:8])))')
+    cpu_prefix=(taskset -c "$cpus") ;;
+esac
+case "${1:-}" in
+  install) shift; exec bash "$V/env.sh" "$@" ;;
+  prepare) sha256sum --quiet -c tools/data_sha256.txt; python "$V/prepare.py"; bash "$V/build.sh" ;;
+  train) shift; unset JAX_PLATFORMS; exec bash "$V/train.sh" "$@" ;;
+  gpu) shift; unset JAX_PLATFORMS; exec "$@" ;;
+  cpu) shift; exec "${cpu_prefix[@]}" "$@" ;;
+  *) exec "${cpu_prefix[@]}" bash "$V/workflow.sh" "$@" ;;
+esac

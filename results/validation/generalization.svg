@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="672" viewBox="0 0 1080 672" role="img" aria-labelledby="title desc">
+<title id="title">Paired generalization test</title><desc id="desc">The same test clips evaluated with the all-data checkpoint and with a model retrained without one person or motion family. Each dot is the mean normalized return.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1080.0" height="672.0" rx="14" fill="#f8fafb"/>
+<text x="33.0" y="47.0" font-size="25" font-weight="700" fill="#182c3d" text-anchor="start">Held-out tracking</text>
+<circle cx="533.0" cy="39.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="550.0" y="45.0" font-size="17" font-weight="700" fill="#315889" text-anchor="start">All training clips</text>
+<circle cx="770.0" cy="39.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="788.0" y="45.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="start">Held-out model</text>
+<text x="33.0" y="84.0" font-size="17" font-weight="400" fill="#516475" text-anchor="start">Each row compares two policies on exactly the same clips.</text>
+<path d="M34.0,103.0 L1046.0,103.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="35.0" y="132.0" font-size="16" font-weight="700" fill="#516475" text-anchor="start">Excluded</text>
+<text x="205.0" y="132.0" font-size="16" font-weight="700" fill="#516475" text-anchor="end">Clips</text>
+<text x="245.0" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">0.0</text>
+<path d="M245.0,145.0 L245.0,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="355.4" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">0.2</text>
+<path d="M355.4,145.0 L355.4,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="465.8" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">0.4</text>
+<path d="M465.8,145.0 L465.8,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="576.2" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">0.6</text>
+<path d="M576.2,145.0 L576.2,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="686.6" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">0.8</text>
+<path d="M686.6,145.0 L686.6,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="797.0" y="132.0" font-size="15" font-weight="400" fill="#516475" text-anchor="middle">1.0</text>
+<path d="M797.0,145.0 L797.0,620.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="894.0" y="132.0" font-size="16" font-weight="700" fill="#516475" text-anchor="end">All</text>
+<text x="1025.0" y="132.0" font-size="16" font-weight="700" fill="#516475" text-anchor="end">Held out</text>
+<text x="35.0" y="174.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Subject 1</text>
+<text x="204.0" y="174.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">11</text>
+<path d="M660.4,168.0 L631.9,168.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="660.4" cy="168.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="631.9" cy="168.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="174.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.753</text>
+<text x="1025.0" y="174.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.701</text>
+<text x="35.0" y="217.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Subject 2</text>
+<text x="204.0" y="217.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">9</text>
+<path d="M725.4,211.0 L656.3,211.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="725.4" cy="211.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="656.3" cy="211.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="217.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.870</text>
+<text x="1025.0" y="217.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.745</text>
+<text x="35.0" y="260.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Subject 3</text>
+<text x="204.0" y="260.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">6</text>
+<path d="M727.9,254.0 L605.4,254.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="727.9" cy="254.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="605.4" cy="254.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="260.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.875</text>
+<text x="1025.0" y="260.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.653</text>
+<text x="35.0" y="303.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Subject 4</text>
+<text x="204.0" y="303.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">7</text>
+<path d="M721.5,297.0 L599.1,297.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="721.5" cy="297.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="599.1" cy="297.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="303.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.863</text>
+<text x="1025.0" y="303.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.642</text>
+<text x="35.0" y="346.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Subject 5</text>
+<text x="204.0" y="346.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">7</text>
+<path d="M680.3,340.0 L656.0,340.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="680.3" cy="340.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="656.0" cy="340.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="346.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.789</text>
+<text x="1025.0" y="346.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.745</text>
+<text x="35.0" y="397.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Dance</text>
+<text x="204.0" y="397.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">8</text>
+<path d="M719.6,391.0 L635.5,391.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="719.6" cy="391.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="635.5" cy="391.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="397.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.860</text>
+<text x="1025.0" y="397.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.707</text>
+<text x="35.0" y="440.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Fall / get up</text>
+<text x="204.0" y="440.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">6</text>
+<path d="M536.4,434.0 L281.3,434.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="536.4" cy="434.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="281.3" cy="434.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="440.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.528</text>
+<text x="1025.0" y="440.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.066</text>
+<text x="35.0" y="483.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Fight / sports</text>
+<text x="204.0" y="483.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">5</text>
+<path d="M717.1,477.0 L594.4,477.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="717.1" cy="477.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="594.4" cy="477.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="483.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.855</text>
+<text x="1025.0" y="483.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.633</text>
+<text x="35.0" y="526.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Jump</text>
+<text x="204.0" y="526.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">3</text>
+<path d="M710.6,520.0 L583.2,520.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="710.6" cy="520.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="583.2" cy="520.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="526.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.843</text>
+<text x="1025.0" y="526.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.613</text>
+<text x="35.0" y="569.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Run / sprint</text>
+<text x="204.0" y="569.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">6</text>
+<path d="M722.6,563.0 L709.7,563.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="722.6" cy="563.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="709.7" cy="563.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="569.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.865</text>
+<text x="1025.0" y="569.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.842</text>
+<text x="35.0" y="612.0" font-size="17" font-weight="400" fill="#182c3d" text-anchor="start">Walk</text>
+<text x="204.0" y="612.0" font-size="17" font-weight="400" fill="#516475" text-anchor="end">12</text>
+<path d="M745.5,606.0 L732.3,606.0" stroke="#aebdc8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="745.5" cy="606.0" r="7" fill="#315889" stroke="#f8fafb" stroke-width="1.5"/>
+<circle cx="732.3" cy="606.0" r="7" fill="#bd4e27" stroke="#f8fafb" stroke-width="1.5"/>
+<text x="894.0" y="612.0" font-size="17" font-weight="700" fill="#315889" text-anchor="end">0.907</text>
+<text x="1025.0" y="612.0" font-size="17" font-weight="700" fill="#bd4e27" text-anchor="end">0.883</text>
+<path d="M34.0,365.0 L1046.0,365.0" stroke="#dbe3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="35.0" y="650.0" font-size="16" font-weight="400" fill="#516475" text-anchor="start">Mean normalized return   /   600 iterations   /   4 replicas per clip   /   MuJoCo Warp</text>
+</g></svg>

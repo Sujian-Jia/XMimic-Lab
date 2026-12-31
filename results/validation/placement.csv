@@ -1,0 +1,2 @@
+backend,iteration,clip,locations,grid_spacing_m,min_gap_m,failed,mean_return,min_return,max_return,origin_return,origin_failed,original_cell_return,original_cell_failed
+physx-cpu,600,jumps1_subject2,40,64,61.446861,36,0.790580,0.781624,0.830337,0.785707,1,0.783875,1
