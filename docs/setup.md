@@ -67,6 +67,8 @@ baseline=$(cat runs/last-train)
 
 完整的跨仿真器复测需要额外环境。请先完成上述 600 轮训练，再按[复测步骤](validation-setup.md)建立独立目录。
 
+以上命令覆盖 seed 0 基线。重建环境后的 [P1–P6 实验](replications.md)另行组织重复训练和迁移评测。本仓库提供 [P6 对照协议与汇总结果](physx-isolation.md)，未包含本机专项调度脚本、实验权重和原始轨迹。
+
 ## 目录说明
 
 ```text
