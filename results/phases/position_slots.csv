@@ -1,0 +1,9 @@
+backend,seed,clip,scan_failures,rotated_failures,flips_same_site,flips_same_world
+physx-cpu,0,fallAndGetUp1_subject1,40,40,0,0
+physx-cpu,0,fallAndGetUp2_subject3,3,2,3,5
+physx-cpu,3,fallAndGetUp1_subject1,36,38,6,6
+physx-cpu,3,fallAndGetUp2_subject3,10,5,15,13
+physx-gpu,0,fallAndGetUp1_subject1,40,40,0,0
+physx-gpu,0,fallAndGetUp2_subject3,7,1,8,8
+physx-gpu,3,fallAndGetUp1_subject1,9,2,11,11
+physx-gpu,3,fallAndGetUp2_subject3,14,24,20,26
